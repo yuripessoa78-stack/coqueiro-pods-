@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
+<title>Coqueiro Pod's</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cur"></div>
+<div id="cur-r"></div>
+<!-- BARRA DE PROGRESSO -->
+<div id="spbar"></div>
+
+<!-- ════════════════════════════════════════════
+     TELA INICIAL (SPLASH)
+     Aparece quando o site carrega e some ao clicar
+════════════════════════════════════════════ -->
+<div id="splash" role="dialog" aria-label="Bem-vindo à Coqueiro Pod's">
+  <canvas id="splash-canvas" aria-hidden="true"></canvas>
+
+  <img id="splash-logo" src="img/logo.jpg" alt="Logo Coqueiro Pod's">
+
+  <div id="splash-name">
+    Coqueiro <span>Pod's</span>
+  </div>
+
+  <p id="splash-tagline">Pods descartáveis premium · Entrega rápida</p>
+
+  <button id="splash-btn" onclick="closeSplash()">
+    Entrar no site
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+  </button>
+</div>
+
+<!-- ════════════════════════════════════════════
+     TOPBAR
+════════════════════════════════════════════ -->
+<header class="topbar" id="topbar">
+  <a href="#" class="logo" aria-label="Coqueiro Pod's">
+    <img src="img/logo.jpg" alt="Logo Coqueiro Pod's">
+    <span class="logo-name">Coqueiro<span class="logo-ap"> Pod's</span></span>
+  </a>
+
+  <nav class="nav" aria-label="Navegação">
+    <a href="#produtos">Pods</a>
+    <a href="#sabores">Sabores</a>
+    <a href="https://www.instagram.com/coqueiro_pods" target="_blank" rel="noopener">Instagram</a>
+  </nav>
+
+  <div class="nav-actions">
+    <a href="https://www.instagram.com/coqueiro_pods" target="_blank" rel="noopener" class="icon-btn" aria-label="Instagram">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+    </a>
+    <a href="https://wa.me/5511965085242" target="_blank" rel="noopener" class="cta-top">
+      WhatsApp
+    </a>
+  </div>
+</header>
+
+<!-- ════════════════════════════════════════════
+     HERO
+════════════════════════════════════════════ -->
+<section class="hero" id="hero" aria-labelledby="hero-title">
+  <canvas id="smoke" aria-hidden="true"></canvas>
+  <div class="hero-glow" id="hero-glow" aria-hidden="true"></div>
+
+  <p class="hero-eyebrow" aria-hidden="true">Pods Descartáveis · Coqueiro Pod's</p>
+
+  <h1 class="hero-title" id="hero-title" aria-label="O sabor tropical que você merece.">
+    <span class="word w1"><span class="wi">O</span></span>&nbsp;
+    <span class="word w2"><span class="wi">sabor</span></span>&nbsp;
+    <span class="word w3"><span class="wi">tropical</span></span>&nbsp;
+    <span class="word w4 ac"><span class="wi">que você</span></span>&nbsp;
+    <span class="word w5 ac"><span class="wi">merece.</span></span>
+  </h1>
+
+  <p class="hero-body">Pods descartáveis premium com entrega rápida. Mais de 30 modelos — e muito mais disponíveis pelo WhatsApp.</p>
+
+  <div class="hero-actions">
+    <a href="https://wa.me/5511965085242" target="_blank" rel="noopener" class="btn-p">
+      Pedir no WhatsApp
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+    </a>
+    <a href="#produtos" class="btn-g">Ver produtos</a>
+  </div>
+
+  <div class="hero-stats" aria-hidden="true">
+    <div><div class="stat-n">30<span style="color:var(--accent)">+</span></div><div class="stat-l">modelos</div></div>
+    <div><div class="stat-n">100k</div><div class="stat-l">puffs no topo</div></div>
+    <div><div class="stat-n">🌴</div><div class="stat-l">entrega rápida</div></div>
+  </div>
+
+  <div class="scroll-hint" aria-hidden="true"><span class="sl"></span>Role para explorar</div>
+</section>
+
+<!-- MARCAS -->
+<div class="brands" aria-label="Marcas disponíveis">
+  <div class="brands-t" aria-hidden="true">
+    <span class="bn">Life Pod</span><span class="bdot"></span>
+    <span class="bn">Ignite</span><span class="bdot"></span>
+    <span class="bn">Elf Bar</span><span class="bdot"></span>
+    <span class="bn">Oxbar</span><span class="bdot"></span>
+    <span class="bn">Black Sheep</span><span class="bdot"></span>
+    <span class="bn">Dinner Lady</span><span class="bdot"></span>
+    <span class="bn">BLVK</span><span class="bdot"></span>
+    <span class="bn">DotMod</span><span class="bdot"></span>
+    <span class="bn">Vaporesso</span><span class="bdot"></span>
+    <span class="bn">YOOZ</span><span class="bdot"></span>
+    <span class="bn">Life Pod</span><span class="bdot"></span>
+    <span class="bn">Ignite</span><span class="bdot"></span>
+    <span class="bn">Elf Bar</span><span class="bdot"></span>
+    <span class="bn">Oxbar</span><span class="bdot"></span>
+    <span class="bn">Black Sheep</span><span class="bdot"></span>
+    <span class="bn">Dinner Lady</span><span class="bdot"></span>
+    <span class="bn">BLVK</span><span class="bdot"></span>
+    <span class="bn">DotMod</span><span class="bdot"></span>
+    <span class="bn">Vaporesso</span><span class="bdot"></span>
+    <span class="bn">YOOZ</span><span class="bdot"></span>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════
+     FEATURES
+════════════════════════════════════════════ -->
+<section class="sec" aria-labelledby="feat-title">
+  <p class="sec-label" aria-hidden="true">Por que a Coqueiro</p>
+  <h2 class="sec-title" id="feat-title">Tudo sobre o seu vape, num lugar só.</h2>
+  <div class="feat-grid" role="list">
+
+    <article class="feat-card" role="listitem">
+      <div class="feat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 7H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2Z"/><path d="M12 7V3M8 7V5M16 7V5"/></svg></div>
+      <h3 class="feat-t">Muitos modelos disponíveis</h3>
+      <p class="feat-p">Mais de 30 modelos e os melhores sabores. Entre em contato pelo WhatsApp para ver o catálogo completo.</p>
+    </article>
+
+    <article class="feat-card" role="listitem">
+      <div class="feat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      <h3 class="feat-t">Entrega rápida</h3>
+      <p class="feat-p">Enviamos para todo o Brasil com rapidez. Quanto antes você pedir, antes seu pod chega na sua mão.</p>
+    </article>
+
+    <article class="feat-card" role="listitem">
+      <div class="feat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
+      <h3 class="feat-t">Atendimento no WhatsApp</h3>
+      <p class="feat-p">Dúvida, pedido, sugestão — a gente responde rápido. Fale diretamente com a equipe da Coqueiro Pod's.</p>
+    </article>
+
+    <article class="feat-card" role="listitem">
+      <div class="feat-ico"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg></div>
+      <h3 class="feat-t">Siga no Instagram</h3>
+      <p class="feat-p">Novidades, lançamentos e conteúdo direto do mundo vape. Segue a gente no @coqueiro_pods.</p>
+    </article>
+
+  </div>
+</section>
+
+<div class="sec-line" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════════════
+     PRODUTOS
+     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+     COMO EDITAR CADA PRODUTO:
+
+     1) IMAGEM
+        Apague o bloco <div class="pimg-ph">...</div>
+        e coloque no lugar:
+        <img class="pimg" src="COLE_O_LINK_DA_IMAGEM_AQUI" alt="Nome do produto">
+
+     2) PREÇO
+        Altere o número após R$&nbsp;
+        Exemplo: R$&nbsp;89,90
+
+     3) NOME DO PRODUTO
+        Altere o texto dentro de <h3 class="pname">
+
+     4) MARCA
+        Altere o texto dentro de <p class="pbrand">
+
+     5) DESCRIÇÃO (puffs / sabores)
+        Altere o texto dentro de <p class="pdesc">
+
+     6) MENSAGEM NO WHATSAPP
+        O botão já gera uma mensagem automática com o
+        nome do produto. Para mudar o texto, edite o
+        atributo data-msg="" de cada <a class="pcta">
+
+     7) BADGE (etiqueta colorida)
+        Vermelho: <span class="bdis">-20%</span>
+        Verde:    <span class="bnew">Novo</span>
+        Sem badge: apague a linha
+
+     ✚ PARA ADICIONAR UM PRODUTO:
+        Copie um bloco <article>...</article> completo
+        e cole depois do último produto.
+════════════════════════════════════════════ -->
+<section class="prod-sec" id="produtos" aria-labelledby="prod-title">
+  <div class="prod-hdr">
+    <div>
+      <p class="sec-label" aria-hidden="true">Destaques</p>
+      <h2 class="prod-title" id="prod-title">Mais vendidos</h2>
+    </div>
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+ver+o+cat%C3%A1logo+completo!" target="_blank" rel="noopener" class="see-all">
+      Ver catálogo completo no WhatsApp →
+    </a>
+  </div>
+
+  <div class="drag" id="drag" role="region" aria-label="Carrossel — arraste para explorar">
+    <div class="track" id="track">
+
+<!-- ══════════════════════════════════════
+     PRODUTO 1
+══════════════════════════════════════ -->
+<article class="pcard">
+  <img class="pimg" src="img/dinner-lady-60k.jpg" alt="Dinner Lady 60K — 60.000 puffs">
+  <div class="pinfo">
+    <p class="pbrand">Dinner Lady</p>                      <!-- ← MARCA -->
+    <h3 class="pname">60K — 60.000 puffs</h3>      <!-- ← NOME -->
+    <p class="pdesc">Vários sabores</p>   <!-- ← DESCRIÇÃO -->
+    <div class="pfooter">
+      <div class="pprice">R$&nbsp;140,00</div>        <!-- ← PREÇO -->
+      <a class="pcta" data-msg="Olá! Tenho interesse no Dinner Lady 60K (60.000 puffs). Poderia me dar mais informações?" aria-label="Pedir via WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.5l5.773-1.516A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.348l-.371-.221-3.428.9.916-3.338-.242-.386A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+    </div>
+  </div>
+</article>
+
+<!-- ══════════════════════════════════════
+     PRODUTO 2
+══════════════════════════════════════ -->
+<article class="pcard">
+  <img class="pimg" src="img/black-sheep-40k.jpg" alt="The Black Sheep 40K — 40.000 puffs">
+  <div class="pinfo">
+    <p class="pbrand">The Black Sheep</p>                      <!-- ← MARCA -->
+    <h3 class="pname">40K — 40.000 puffs</h3>      <!-- ← NOME -->
+    <p class="pdesc">Dual flavor · 2 sabores em 1</p>   <!-- ← DESCRIÇÃO -->
+    <div class="pfooter">
+      <div class="pprice">R$&nbsp;140,00</div>        <!-- ← PREÇO -->
+      <a class="pcta" data-msg="Olá! Tenho interesse no The Black Sheep 40K (2 sabores). Poderia me dar mais informações?" aria-label="Pedir via WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.5l5.773-1.516A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.348l-.371-.221-3.428.9.916-3.338-.242-.386A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+    </div>
+  </div>
+</article>
+
+<!-- ══════════════════════════════════════
+     PRODUTO 3
+══════════════════════════════════════ -->
+<article class="pcard">
+  <img class="pimg" src="img/elfbar-ice-king-40k.jpg" alt="Elf Bar Ice King — 40.000 puffs">
+  <div class="pinfo">
+    <p class="pbrand">Elf Bar</p>                      <!-- ← MARCA -->
+    <h3 class="pname">Ice King — 40.000 puffs</h3>      <!-- ← NOME -->
+    <p class="pdesc">Vários sabores</p>   <!-- ← DESCRIÇÃO -->
+    <div class="pfooter">
+      <div class="pprice">R$&nbsp;120,00</div>        <!-- ← PREÇO -->
+      <a class="pcta" data-msg="Olá! Tenho interesse no Elf Bar Ice King 40K (40.000 puffs). Poderia me dar mais informações?" aria-label="Pedir via WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.5l5.773-1.516A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.348l-.371-.221-3.428.9.916-3.338-.242-.386A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+    </div>
+  </div>
+</article>
+
+<!-- ══════════════════════════════════════
+     PRODUTO 4
+══════════════════════════════════════ -->
+<article class="pcard">
+  <img class="pimg" src="img/ignite-40k.jpg" alt="Ignite 40K — 40.000 puffs">
+  <div class="pinfo">
+    <p class="pbrand">Ignite</p>                      <!-- ← MARCA -->
+    <h3 class="pname">40K — 40.000 puffs</h3>      <!-- ← NOME -->
+    <p class="pdesc">Dual flavor · 2 sabores em 1</p>   <!-- ← DESCRIÇÃO -->
+    <div class="pfooter">
+      <div class="pprice">R$&nbsp;130,00</div>        <!-- ← PREÇO -->
+      <a class="pcta" data-msg="Olá! Tenho interesse no Ignite 40K (2 sabores). Poderia me dar mais informações?" aria-label="Pedir via WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.5l5.773-1.516A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.348l-.371-.221-3.428.9.916-3.338-.242-.386A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+    </div>
+  </div>
+</article>
+
+<!-- ══════════════════════════════════════
+     PRODUTO 5
+══════════════════════════════════════ -->
+<article class="pcard">
+  <img class="pimg" src="img/dinner-lady-50k.jpg" alt="Dinner Lady 50K — 50.000 puffs">
+  <div class="pinfo">
+    <p class="pbrand">Dinner Lady</p>                      <!-- ← MARCA -->
+    <h3 class="pname">50K — 50.000 puffs</h3>      <!-- ← NOME -->
+    <p class="pdesc">Dual flavor · 2 sabores em 1</p>   <!-- ← DESCRIÇÃO -->
+    <div class="pfooter">
+      <div class="pprice">R$&nbsp;130,00</div>        <!-- ← PREÇO -->
+      <a class="pcta" data-msg="Olá! Tenho interesse no Dinner Lady 50K (2 sabores). Poderia me dar mais informações?" aria-label="Pedir via WhatsApp">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.5l5.773-1.516A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.348l-.371-.221-3.428.9.916-3.338-.242-.386A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+      </a>
+    </div>
+  </div>
+</article>
+
+    </div><!-- /track -->
+  </div><!-- /drag -->
+</section>
+
+<div class="sec-line" aria-hidden="true"></div>
+
+<!-- ════════════════════════════════════════════
+     MAIS PRODUTOS
+     Os produtos ficam em js/produtos.js (uma linha por produto)
+════════════════════════════════════════════ -->
+<section class="more-sec" id="mais-produtos" aria-labelledby="more-title">
+  <div class="prod-hdr">
+    <div>
+      <p class="sec-label" aria-hidden="true">Catálogo</p>
+      <h2 class="prod-title" id="more-title">Mais produtos</h2>
+    </div>
+  </div>
+  <div class="mgrid" id="mgrid"></div>
+</section>
+
+<!-- CONTADOR -->
+<section class="cnt-sec" aria-labelledby="cnt-title">
+  <div class="cnt-bg" aria-hidden="true">PUFFS</div>
+  <div class="cnt-inner">
+    <div class="cnt-copy">
+      <p class="lbl" aria-hidden="true">Coqueiro Pod's</p>
+      <h2 id="cnt-title">Números que falam por si.</h2>
+      <p>Recomeçando do zero com o compromisso de entregar o melhor do vape. Mais modelos? É só chamar no WhatsApp.</p>
+    </div>
+    <div class="cnt-grid">
+      <div class="cnt-item"><div class="cnt-num" data-counter data-target="30" data-suffix="+">0</div><div class="cnt-desc">Modelos disponíveis</div></div>
+      <div class="cnt-item"><div class="cnt-num" data-counter data-target="100" data-suffix="k">0</div><div class="cnt-desc">Puffs no modelo topo</div></div>
+      <div class="cnt-item"><div class="cnt-num" data-counter data-target="10">0</div><div class="cnt-desc">Marcas disponíveis</div></div>
+      <div class="cnt-item"><div class="cnt-num">🌴</div><div class="cnt-desc">Entrega rápida p/ todo Brasil</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- SABORES -->
+<section class="sec" id="sabores" aria-labelledby="flav-title">
+  <p class="sec-label" aria-hidden="true">Encontre pelo sabor</p>
+  <h2 class="sec-title" id="flav-title">Qual sabor é o seu?</h2>
+  <div class="flav-grid" role="list">
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+um+pod+sabor+Ice!" target="_blank" rel="noopener" class="fpill" role="listitem">❄️ Ice</a>
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+um+pod+sabor+Morango!" target="_blank" rel="noopener" class="fpill" role="listitem">🍓 Morango</a>
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+um+pod+sabor+Manga!" target="_blank" rel="noopener" class="fpill" role="listitem">🥭 Manga</a>
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+um+pod+sabor+Menta!" target="_blank" rel="noopener" class="fpill" role="listitem">🌿 Menta</a>
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+um+pod+sabor+Melancia!" target="_blank" rel="noopener" class="fpill" role="listitem">🍉 Melancia</a>
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+um+pod+sabor+Maracuj%C3%A1!" target="_blank" rel="noopener" class="fpill" role="listitem">🌺 Maracujá</a>
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+um+pod+sabor+Chiclete!" target="_blank" rel="noopener" class="fpill" role="listitem">🫧 Chiclete</a>
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+um+pod+sabor+Uva!" target="_blank" rel="noopener" class="fpill" role="listitem">🍇 Uva</a>
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+um+pod+sabor+Lim%C3%A3o!" target="_blank" rel="noopener" class="fpill" role="listitem">🍋 Limão</a>
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+um+pod+sabor+Abacaxi!" target="_blank" rel="noopener" class="fpill" role="listitem">🍍 Abacaxi</a>
+  </div>
+</section>
+
+<!-- CTA FINAL -->
+<section class="cta-sec" aria-labelledby="cta-title">
+  <div class="cta-glow" aria-hidden="true"></div>
+  <p class="cta-eye" id="cta-eye">Mais de 30 modelos · Entrega rápida</p>
+  <h2 class="cta-ttl" id="cta-title">Quer ver o catálogo completo?</h2>
+  <p class="cta-sub" id="cta-sub">Temos muito mais modelos do que os mostrados aqui. Fala com a gente no WhatsApp ou nos segue no Instagram!</p>
+  <div class="cta-btns" id="cta-btns">
+    <a href="https://wa.me/5511965085242?text=Ol%C3%A1%2C+quero+ver+o+cat%C3%A1logo+completo+da+Coqueiro+Pod%27s!" target="_blank" rel="noopener" class="btn-p">
+      Falar no WhatsApp
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.5l5.773-1.516A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.348l-.371-.221-3.428.9.916-3.338-.242-.386A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+    </a>
+    <a href="https://www.instagram.com/coqueiro_pods" target="_blank" rel="noopener" class="btn-g">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+      @coqueiro_pods
+    </a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div>
+      <div class="logo">
+        <img src="img/logo.jpg" alt="Coqueiro Pod's" style="width:40px;height:40px;border-radius:50%;object-fit:cover">
+        <span class="logo-name">Coqueiro<span class="logo-ap"> Pod's</span></span>
+      </div>
+      <p class="ft-tag">Recomeçando do zero com o compromisso de fazer direito. Feita por vapers para vapers.</p>
+    </div>
+    <div class="ft-col">
+      <h3 class="ft-col-t">Produtos</h3>
+      <ul>
+        <li><a href="#produtos">Pods Descartáveis</a></li>
+        <li><a href="#sabores">Por Sabor</a></li>
+        <li><a href="https://wa.me/5511965085242" target="_blank" rel="noopener">Catálogo Completo</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h3 class="ft-col-t">Contato</h3>
+      <ul>
+        <li><a href="https://wa.me/5511965085242" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/><path d="M12 0C5.373 0 0 5.373 0 12c0 2.136.564 4.14 1.546 5.877L.057 23.5l5.773-1.516A11.953 11.953 0 0012 24c6.627 0 12-5.373 12-12S18.627 0 12 0zm0 22c-1.885 0-3.655-.49-5.19-1.348l-.371-.221-3.428.9.916-3.338-.242-.386A9.956 9.956 0 012 12C2 6.477 6.477 2 12 2s10 4.477 10 10-4.477 10-10 10z"/></svg>
+          (11) 96508-5242
+        </a></li>
+        <li><a href="https://www.instagram.com/coqueiro_pods" target="_blank" rel="noopener">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".5" fill="currentColor"/></svg>
+          @coqueiro_pods
+        </a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h3 class="ft-col-t">Info</h3>
+      <ul>
+        <li><a href="https://wa.me/5511965085242" target="_blank" rel="noopener">Trocas e devoluções</a></li>
+        <li><a href="https://wa.me/5511965085242" target="_blank" rel="noopener">Entregas</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bot">
+    <p class="ft-copy">© 2026 Coqueiro Pod's — Feita por vapers para vapers.</p>
+    <span class="age-badge">
+      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+      Apenas +18
+    </span>
+  </div>
+</footer>
+
+<span class="sr-only" id="sr-only"></span>
+
+<script src="js/main.js"></script>
+<script src="js/produtos.js"></script>
+</body>
+</html>
+</body></html>
